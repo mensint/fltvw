@@ -16,27 +16,15 @@ typedef union {
 void print_float_bits(float f) {
     printf("f: %16.12f ->", f);
 
-    bits bits = {.f = f};
+    bits b = {.f = f};
 
+    char s[33];
     for (size_t i = 0; i < 32; ++i) {
-	if (i % 8 == 0) {
-	    printf(" ");
-	}
-
-	if (i == 0) {
-	    printf(RED);
-	} else if (i == 1) {
-	    printf(GREEN);
-	} else if (i == 9) {
-	    printf(BLUE);
-	}
-
-	size_t bit_ix = 31 - i;
-	uint32_t bit = (bits.u >> bit_ix) & 1u;
-	printf("%u", bit);
+        s[i] = '0' + ((b.u >> (31 - i)) & 1u);
     }
+    s[32] = '\0';
 
-    printf(RESET "\n");
+    printf(" " RED "%.1s" GREEN "%.7s %.1s" BLUE "%.7s %.8s %.8s" RESET "\n", s, s + 1, s + 8, s + 9, s + 16, s + 24);
 }
 
 int main(void) {
